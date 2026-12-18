@@ -19,6 +19,7 @@ import com.example.componentkitl3.ui.theme.AppTheme
 import com.example.componentkitl3.ui.theme.AppTypography
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.example.componentkitl3.ui.showcase.ComponentShowcaseScreen
 
 
 class MainActivity : ComponentActivity() {
@@ -28,13 +29,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             var useDynamic by rememberSaveable { mutableStateOf(true) }
             AppTheme(dynamicColor = useDynamic) {
-                Surface {
-                    Text(
-                        text = "Component Kit",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+                ComponentShowcaseScreen(
+                    useDynamic = useDynamic,
+                    onDynamicChange = { useDynamic = it }
+                )
             }
         }
     }
